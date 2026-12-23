@@ -70,7 +70,7 @@ function render() {
     tab.setAttribute("aria-pressed", tab.dataset.side === side);
   const modes =
     side === "join"
-      ? { join: "Вступить", powerup: "Усилить юнита" }
+      ? { join: "Вступить", powerup: "Усилить юнита", skin: "Сменить скин" }
       : {
           army: "Армия",
           effects: "Эффекты",
@@ -117,12 +117,13 @@ function render() {
       <label>Добавить населения <output id="bonus"></output><input type="range" id="wave" min="1" max="${balance.maximumNextWavePopulationBonus}" value="${balance.populationBonusPerContributionCost}"></label>
       <p>Оплата за каждые ${balance.populationBonusPerContributionCost} ед. с округлением вверх.</p>`;
   } else {
-    html =
-      mode === "join"
-        ? `<h2>Стань юнитом на стриме</h2>
+    html = mode === "join" ? "<h2>Стань юнитом на стриме</h2>"
+      : mode === "skin" ? "<h2>Смени скин юнита</h2><p>Донать под тем же ником, что и при вступлении. Сумма пойдёт на усиление.</p>"
+      : "<h2>Усиль своего юнита</h2><p>Донать под тем же ником, что и при вступлении.</p>";
+    if (mode !== "powerup") html += `
       <div class="skin"><div><label>Ник для скина<input id="skin" placeholder="Например, Steve" maxlength="16" autocomplete="off"></label>
-      <button id="preview">Показать скин</button><small id="hint"></small></div><img id="avatar" alt="" src="art/villager.png"></div>`
-        : `<h2>Усиль своего юнита</h2><p>Если ты уже вступил в игру, укажи сумму предыдущих донатов за вход и усиления. Донать из под того же ника.</p>
+      <button id="preview">Показать скин</button><small id="hint"></small></div><img id="avatar" alt="" src="art/villager.png"></div>`;
+    if (mode !== "join") html += `<p>Для расчёта характеристик укажи сумму за вход, усиления и смены скина.</p>
        <label>Уже внесено, ₽<input type="number" min="0" required id="previous" value="${balance.baseMinimumContributionToSpawn * factor.value}"></label>`;
     html += `<label>Сумма нового доната, ₽ (от ${minimumDonation} ₽)<input id="amount" type="number" min="${minimumDonation}" required value="${payable(factor.value * (mode === "join" ? balance.baseMinimumContributionToSpawn : 1))}"></label><input type="range" id="upgrade" aria-label="Сумма нового доната"><div id="stats"></div>`;
   }
@@ -217,7 +218,7 @@ function update() {
       );
     command = "buffwave pop " + n;
     rows.push("Население волны +" + n);
-  } else if (mode === "join" || mode === "powerup") {
+  } else if (side === "join") {
     const entry = m * balance.baseMinimumContributionToSpawn;
     const valid =
       $("#amount").validity.valid &&
@@ -231,12 +232,12 @@ function update() {
     const name = $("#skin")?.value.trim();
     hint = "Укажи ник для скина";
     if (mode === "powerup") command = "powerup";
-    else if (/^[a-zA-Z0-9_]{1,16}$/.test(name)) command = "join " + name;
+    else if (/^[a-zA-Z0-9_]{1,16}$/.test(name)) command = mode + " " + name;
     if (!valid || (mode === "join" && amount < entry)) {
       command = "";
       hint = valid ? "Минимум для входа: " + money(entry) : "Проверь сумму";
     }
-    if (command) rows.push(mode === "join" ? "Вход в игру" : "Усиление юнита");
+    if (command) rows.push(mode === "join" ? "Вход в игру" : mode === "skin" ? "Смена скина" : "Усиление юнита");
     if (m && valid)
       stats(
         amount + Number($("#previous")?.value || 0),
