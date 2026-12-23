@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Конструктор доната · Randenspooky</title>
+    <link rel="icon" href="art/sword.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="balance.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img src="art/ron.png" alt="Reign of Nether" />
+        </div>
+        <span class="channel">Twitch mod</span>
+        <label class="price"
+          >Множитель <b>×</b
+          ><input
+            type="number"
+            id="factor"
+            min="1"
+            max="1000000"
+            title="Укажи множитель со стрима"
+            required
+        /></label>
+        <button id="info" aria-label="Как это работает?">?</button>
+      </div>
+    </header>
+    <div class="land">
+      <div id="sky" aria-hidden="true"></div>
+
+    </div>
+    <main class="wrap">
+      <section>
+        <nav aria-label="Выбор стороны">
+          <button data-side="join">Вступить в игру</button>
+          <button data-side="help">Помочь</button>
+          <button data-side="hurt">Помешать</button>
+        </nav>
+        <div id="options"></div>
+        <div id="picker"></div>
+      </section>
+      <aside id="checkout">
+        <div class="line">
+          <h2>Твой донат</h2>
+          <button id="clear">Сбросить</button>
+        </div>
+        <div id="items"></div>
+        <div class="line total">Итого <strong id="sum"></strong></div>
+        <label for="command">Сообщение доната</label>
+        <div class="message">
+          <textarea id="command" readonly rows="2"></textarea>
+        </div>
+        <button id="copy">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="7" y="7" width="11" height="11" rx="1" />
+            <path d="M4 13H2V2H13V4" /></svg
+          ><span role="status">Скопировать команду</span>
+        </button>
+        <h3>Отправить донат через</h3>
+        <div id="links">
+          <a href="https://streamelements.com/randenspooky/tip"
+            ><i>SE</i>StreamElements<small>Комиссия 7%</small></a
+          >
+          <a href="https://donatex.gg/donate/Randenspooky"
+            ><i>DX</i>DonateX<small>Комиссия 8%</small></a
+          >
+          <p>+25 ₽ за выбор голоса или ответ ИИ-персонажа</p>
+          <a href="https://www.donationalerts.com/r/randenspy"
+            ><i>DA</i>DonationAlerts<small>Комиссия 12%</small></a
+          >
+        </div>
+        <p>
+          Вставь команду и укажи сумму на сайте сервиса. Комиссии к итогу не
+          прибавляются.
+        </p>
+      </aside>
+    </main>
+    <footer class="wrap">
+      Шрифт и игровые текстуры: Minecraft / Mojang Studios.<br>
+      Логотип и ресурсы мода:
+      <a href="https://github.com/SoLegendary/reignofnether"
+        >SoLegendary / Reign of Nether</a
+      >
+      · <a href="LICENSE.txt">GPLv3</a>
+    <br>Неофициальный проект. Не связан с Mojang или Microsoft и не одобрен ими.
+    </footer>
+    <a id="jump" href="#checkout"></a>
+    <dialog>
+      <button id="close" aria-label="Закрыть">×</button>
+      <h2>Как отправить донат</h2>
+      <p>
+        Проверь множитель в чате стрима по команде !ron. Если он отличается,
+        поменяй число вверху страницы.
+      </p>
+      <p>
+        Выбери одно действие. Для армии можно собрать отряд из разных юнитов. До
+        начала первой волны случайно выпадают только наземные юниты.
+      </p>
+      <p>
+        Скопируй команду, выбери сервис, введи сумму в рублях и вставь команду
+        без дополнительного текста. Для своего юнита каждый раз используй один и
+        тот же ник донатера.
+      </p>
+      <p>
+        Страница не подключена к игре. Перед оплатой проверь на стриме, что матч
+        идёт и действие доступно.
+      </p>
+    </dialog>
+  </body>
+</html>
