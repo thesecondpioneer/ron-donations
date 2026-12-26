@@ -3,16 +3,14 @@
 body{margin:0;color:white;background:#211b26;font:20px/1.15 Pixel,monospace;--px:3px;--light:#fff;--dark:#373737}
 #sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(#0007, #0003 25%, #0003 75%, #0008),url("art/bliss.jpg") center/cover no-repeat}
 .wrap{width:min(1110px,96%);margin:auto}
-.bar,.brand,.price,.line,button,nav,#options,.skin,#links a{display:flex;align-items:center;gap:10px}
+.bar,.brand,.line,button,nav,#options,.skin,#links a{display:flex;align-items:center;gap:10px}
 .bar{padding:18px 0}
 .brand{font-size:26px}
 .channel{color:#ffdc76}
-.price{margin-left:auto}
-.price input{width:85px}
 h1,h2,h3,p{margin:0}
 h1{font-size:42px}
 main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(352px,1fr);gap:22px;align-items:stretch}
-section,aside,dialog{background:#c6c6c6;color:#404040;padding:19px;border:var(--px) solid #080808;border-radius:8px;box-shadow:inset 6px 6px white,inset -6px -6px #555,inset -9px -9px #8b8b8b,0 6px #0005}
+section,aside{background:#c6c6c6;color:#404040;padding:19px;border:var(--px) solid #080808;border-radius:8px;box-shadow:inset 6px 6px white,inset -6px -6px #555,inset -9px -9px #8b8b8b,0 6px #0005}
 button,#links a{justify-content:center;cursor:pointer;background:#777;border:2px solid #111;box-shadow:inset 3px 3px #aaa,inset -3px -3px #454545;color:white;text-shadow:2px 2px #333;font:inherit;padding:8px;text-decoration:none}
 button:hover,#links a:hover,button[aria-pressed=true]{background:#7779a7;color:#ffffa0;box-shadow:inset 3px 3px #a5a9df,inset -3px -3px #424465}
 button:active{translate:0 2px}
@@ -34,8 +32,8 @@ h2 small{font-size:16px;color:#535353;margin-left:10px}
 .grid output{position:absolute;right:5px;bottom:1px;color:white;text-shadow:3px 3px #383838;font-size:clamp(18px,2.4vw,32px);pointer-events:none}
 .dice{background:#9450c9;color:white;font-size:28px;width:70%;height:70%;display:grid;place-items:center;box-shadow:inset 4px 4px #cf91fa,inset -4px -4px #5f317e}
 #inspect{background:#100010f0;color:#ffdc65;box-shadow:inset 0 0 0 2px #390994;border:3px solid #100010;padding:6px 10px;margin:9px 0 14px;text-shadow:2px 2px #391f0a}
-#picker p,dialog p{margin:14px 0;font-size:18px}
-#clear,#info,#close{padding:4px 10px;font-size:18px}
+#picker p{margin:14px 0;font-size:18px}
+#clear{padding:4px 10px;font-size:18px}
 #items{margin:14px 0;overflow-wrap:anywhere}
 .total{border-top:3px solid #888;padding:10px 0}
 strong{font-size:30px;color:#226529}
@@ -59,10 +57,6 @@ aside p{font-size:16px;margin:8px 0}
 progress{width:100%;accent-color:#579c22}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .stats b{float:right;color:#195a22}
-dialog{max-width:min(95%,500px)}
-dialog::backdrop{background:#0009}
-#close{float:right}
-footer{padding:22px 0;font-size:16px;text-align:center}
 a{color:inherit}
 #jump{display:none}
 @media(max-width:970px){
@@ -75,8 +69,6 @@ body{font-size:17px;--px:2px}
 section,aside{padding:12px}
 .brand{font-size:18px}
 .channel{font-size:14px}
-.price{font-size:14px;gap:3px}
-.price input{width:48px}
 .bar,.brand{gap:4px}
 nav button{font-size:15px;white-space:normal;min-height:48px}
 #options button{font-size:15px}
@@ -95,4 +87,4 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:non
 input[type=range]{appearance:none;display:block;height:32px;background:#414141;border:2px solid black;cursor:pointer;padding:0}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:32px;background:#aaa;border:2px solid black;box-shadow:inset 3px 3px white,inset -3px -3px #555}
 input[type=range]::-moz-range-thumb{width:24px;height:30px;border-radius:0;background:#aaa;border:2px solid black;box-shadow:inset 3px 3px white,inset -3px -3px #555}
-@media(max-width:500px){.price{font-size:0}.price input,.price b{font-size:15px}.bar{gap:7px}.brand img{width:40vw}nav button{font-size:13px}}
+@media(max-width:500px){.bar{gap:7px}.brand img{width:40vw}nav button{font-size:13px}}

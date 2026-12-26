@@ -7,7 +7,7 @@
     <link rel="icon" href="art/sword.png" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="balance.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -16,17 +16,6 @@
           <img src="art/ron.png" alt="Reign of Nether" />
         </div>
         <span class="channel">Twitch mod</span>
-        <label class="price"
-          >Множитель <b>×</b
-          ><input
-            type="number"
-            id="factor"
-            min="1"
-            max="1000000"
-            title="Укажи множитель со стрима"
-            required
-        /></label>
-        <button id="info" aria-label="Как это работает?">?</button>
       </div>
     </header>
     <div class="land">
@@ -77,9 +66,6 @@
             ><i>DX</i>DonateX<small>Комиссия 8%</small></a
           >
           <p>+25 ₽ за выбор голоса или ответ ИИ-персонажа</p>
-          <a href="https://www.donationalerts.com/r/randenspy"
-            ><i>DA</i>DonationAlerts<small>Комиссия 12%</small></a
-          >
         </div>
         <p>
           Вставь команду и укажи сумму на сайте сервиса. Комиссии к итогу не
@@ -87,36 +73,6 @@
         </p>
       </aside>
     </main>
-    <footer class="wrap">
-      Шрифт и игровые текстуры: Minecraft / Mojang Studios.<br>
-      Логотип и ресурсы мода:
-      <a href="https://github.com/SoLegendary/reignofnether"
-        >SoLegendary / Reign of Nether</a
-      >
-      · <a href="LICENSE.txt">GPLv3</a>
-    <br>Неофициальный проект. Не связан с Mojang или Microsoft и не одобрен ими.
-    </footer>
     <a id="jump" href="#checkout"></a>
-    <dialog>
-      <button id="close" aria-label="Закрыть">×</button>
-      <h2>Как отправить донат</h2>
-      <p>
-        Проверь множитель в чате стрима по команде !ron. Если он отличается,
-        поменяй число вверху страницы.
-      </p>
-      <p>
-        Выбери одно действие. Для армии можно собрать отряд из разных юнитов. До
-        начала первой волны случайно выпадают только наземные юниты.
-      </p>
-      <p>
-        Скопируй команду, выбери сервис, введи сумму в рублях и вставь команду
-        без дополнительного текста. Для своего юнита каждый раз используй один и
-        тот же ник донатера.
-      </p>
-      <p>
-        Страница не подключена к игре. Перед оплатой проверь на стриме, что матч
-        идёт и действие доступно.
-      </p>
-    </dialog>
   </body>
 </html>

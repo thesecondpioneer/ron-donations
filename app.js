@@ -46,8 +46,6 @@ const prices = {
   random: Math.ceil(costs.length / costs.reduce((a, b) => a + 1 / b, 0)),
 };
 const limit = balance.maximumSpawnedEnemiesPerEvent;
-const factor = $("#factor");
-factor.value = balance.priceMultiplier;
 const minimumDonation = 35;
 const payable = amount => Math.max(minimumDonation, amount);
 const money = (n) => n.toLocaleString("ru-RU") + " ₽";
@@ -91,8 +89,7 @@ function render() {
         .join("")}<i></i></div>
       <div id="inspect">Нажми на юнита, чтобы добавить его</div>
       <h2>Отряд <small>Нажми, чтобы убрать</small></h2>
-      <div class="grid" id="squad"></div>
-      <p>До первой волны случайно выпадают только наземные юниты. ${side === "help" ? "Для подкрепления нужна готовая ратуша." : "Для атаки нужны свободные точки появления врагов."}</p>`;
+      <div class="grid" id="squad"></div>`;
   } else if (mode === "effects") {
     const list =
       side === "help"
@@ -114,7 +111,7 @@ function render() {
         .join("");
   } else if (mode === "wave") {
     html = `<h2>Усиль следующую волну</h2><p>Максимум с учётом других донатов: +${balance.maximumNextWavePopulationBonus}. Усиления от других донатов не отображаются в конструкторе.</p>
-      <label>Добавить населения <output id="bonus"></output><input type="range" id="wave" min="1" max="${balance.maximumNextWavePopulationBonus}" value="${balance.populationBonusPerContributionCost}"></label>
+      <label>Добавить силы волны <output id="bonus"></output><input type="range" id="wave" min="1" max="${balance.maximumNextWavePopulationBonus}" value="${balance.populationBonusPerContributionCost}"></label>
       <p>Оплата за каждые ${balance.populationBonusPerContributionCost} ед. с округлением вверх.</p>`;
   } else {
     html = mode === "join" ? "<h2>Стань юнитом на стриме</h2>"
@@ -123,9 +120,8 @@ function render() {
     if (mode !== "powerup") html += `
       <div class="skin"><div><label>Ник для скина<input id="skin" placeholder="Например, Steve" maxlength="16" autocomplete="off"></label>
       <button id="preview">Показать скин</button><small id="hint"></small></div><img id="avatar" alt="" src="art/villager.png"></div>`;
-    if (mode !== "join") html += `<p>Для расчёта характеристик укажи сумму за вход, усиления и смены скина.</p>
-       <label>Уже внесено, ₽<input type="number" min="0" required id="previous" value="${balance.baseMinimumContributionToSpawn * factor.value}"></label>`;
-    html += `<label>Сумма нового доната, ₽ (от ${minimumDonation} ₽)<input id="amount" type="number" min="${minimumDonation}" required value="${payable(factor.value * (mode === "join" ? balance.baseMinimumContributionToSpawn : 1))}"></label><input type="range" id="upgrade" aria-label="Сумма нового доната"><div id="stats"></div>`;
+    if (mode !== "join") html += `<label>Твоя общая сумма донатов на вступление, усиления и смены скинов на данный момент, ₽<input type="number" min="0" required id="previous" value="${balance.baseMinimumContributionToSpawn * balance.priceMultiplier}"></label>`;
+    html += `<label>Сумма нового доната, ₽ (от ${minimumDonation} ₽)<input id="amount" type="number" min="${minimumDonation}" required value="${payable(balance.priceMultiplier * (mode === "join" ? balance.baseMinimumContributionToSpawn : 1))}"></label><input type="range" id="upgrade" aria-label="Сумма нового доната"><div id="stats"></div>`;
   }
   $("#picker").innerHTML = html;
   update();
@@ -168,13 +164,13 @@ function stats(total, entry, extra) {
 }
 
 function update() {
-  const m = factor.validity.valid ? factor.valueAsNumber : 0;
+  const m = balance.priceMultiplier;
   let amount = 0,
     command = "",
     rows = [],
     hint = "Выбери действие";
   for (const el of document.querySelectorAll("[data-price]"))
-    el.textContent = m ? money(payable(el.dataset.price * m)) : "—";
+    el.textContent = money(payable(el.dataset.price * m));
   if (mode === "army") {
     hint = "Добавь юнитов в отряд";
     $("#count").textContent = count() + " / " + limit;
@@ -189,7 +185,7 @@ function update() {
         $("#inspect").textContent = card.getAttribute("aria-label");
       };
       if ($("#inspect").dataset.id===card.dataset.unit)
-        $("#inspect").textContent=m?card.getAttribute("aria-label"):"Проверь множитель";
+        $("#inspect").textContent=card.getAttribute("aria-label");
     }
     $("#squad").innerHTML = [...cart].map(([id,n]) =>
       `<button data-minus="${id}" aria-label="Убрать: ${names[id]}">${art(id)}<output>${n}</output></button>`
@@ -217,7 +213,7 @@ function update() {
           balance.basePopulationBonusContributionCost,
       );
     command = "buffwave pop " + n;
-    rows.push("Население волны +" + n);
+    rows.push("Сила волны +" + n);
   } else if (side === "join") {
     const entry = m * balance.baseMinimumContributionToSpawn;
     const valid =
@@ -227,7 +223,7 @@ function update() {
     slider.min = mode === "join" ? payable(entry) : minimumDonation;
     slider.max = Math.max(Number(slider.min), entry + m * balance.baseAdditionalContributionForMaximumStats - Number($("#previous")?.value || 0));
     slider.value = $("#amount").value;
-    slider.disabled = !m || slider.min === slider.max;
+    slider.disabled = slider.min === slider.max;
     amount = valid ? Number($("#amount").value) : 0;
     const name = $("#skin")?.value.trim();
     hint = "Укажи ник для скина";
@@ -238,18 +234,13 @@ function update() {
       hint = valid ? "Минимум для входа: " + money(entry) : "Проверь сумму";
     }
     if (command) rows.push(mode === "join" ? "Вход в игру" : mode === "skin" ? "Смена скина" : "Усиление юнита");
-    if (m && valid)
+    if (valid)
       stats(
         amount + Number($("#previous")?.value || 0),
         entry,
         balance.baseAdditionalContributionForMaximumStats * m,
       );
     else $("#stats").replaceChildren();
-  }
-  if (!m) {
-    command = "";
-    hint = "Проверь множитель";
-    rows = [];
   }
   $("#items").textContent = rows.join(" · ") || hint;
   if (amount > 0) amount = payable(amount);
@@ -294,10 +285,8 @@ document.addEventListener("click", async (e) => {
     else cart.delete(id);
     update();
     $("#inspect").dataset.id=id;
-    $("#inspect").textContent=factor.validity.valid?names[id]+" · "+money(payable(prices[id]*factor.value)):"Проверь множитель";
+    $("#inspect").textContent=names[id]+" · "+money(payable(prices[id]*balance.priceMultiplier));
   }
-  if (btn.id === "info") $("dialog").showModal();
-  if (btn.id === "close") $("dialog").close();
   if (btn.id === "preview") {
     const name = $("#skin").value.trim();
     if (!/^[a-zA-Z0-9_]{1,16}$/.test(name)) {
@@ -330,10 +319,6 @@ document.addEventListener("click", async (e) => {
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "upgrade") $("#amount").value = e.target.value;
-  if (e.target === factor && $("#amount") && factor.validity.valid) {
-    $("#amount").value =
-      payable(factor.value * (mode === "join" ? balance.baseMinimumContributionToSpawn : 1));
-  }
   if (e.target.id === "skin") {
     $("#avatar").src = "art/villager.png";
     $("#hint").textContent = "";
