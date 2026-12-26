@@ -79,8 +79,7 @@ function render() {
     .join("");
   let html = "";
   if (mode === "army") {
-    html = `<div class="line heading"><h2>Собери ${side === "help" ? "союзный" : "вражеский"} отряд</h2><b id="count"></b></div>
-      <div class="grid">${Object.entries(names)
+    html = `<div class="grid">${Object.entries(names)
         .filter(([id]) => prices[id])
         .map(
           ([id, name]) =>
@@ -88,7 +87,7 @@ function render() {
         )
         .join("")}<i></i></div>
       <div id="inspect">Нажми на юнита, чтобы добавить его</div>
-      <h2>Отряд <small>Нажми, чтобы убрать</small></h2>
+      <div class="line"><small>Нажми, чтобы убрать</small><b id="count"></b></div>
       <div class="grid" id="squad"></div>`;
   } else if (mode === "effects") {
     const list =
@@ -96,7 +95,6 @@ function render() {
         ? ["speed", "invincible"]
         : ["slow", "stun", "inefficiency", "sabotage"];
     html =
-      "<h2>Выбери эффект</h2>" +
       list
         .map((id) => {
           const [name, desc, icon] = effects[id];
@@ -110,13 +108,13 @@ function render() {
         })
         .join("");
   } else if (mode === "wave") {
-    html = `<h2>Усиль следующую волну</h2><p>Максимум с учётом других донатов: +${balance.maximumNextWavePopulationBonus}. Усиления от других донатов не отображаются в конструкторе.</p>
+    html = `<p>Максимум с учётом других донатов: +${balance.maximumNextWavePopulationBonus}. Усиления от других донатов не отображаются в конструкторе.</p>
       <label>Добавить силы волны <output id="bonus"></output><input type="range" id="wave" min="1" max="${balance.maximumNextWavePopulationBonus}" value="${balance.populationBonusPerContributionCost}"></label>
       <p>Оплата за каждые ${balance.populationBonusPerContributionCost} ед. с округлением вверх.</p>`;
   } else {
-    html = mode === "join" ? "<h2>Стань юнитом на стриме</h2>"
-      : mode === "skin" ? "<h2>Смени скин юнита</h2><p>Донать под тем же ником, что и при вступлении. Сумма пойдёт на усиление.</p>"
-      : "<h2>Усиль своего юнита</h2><p>Донать под тем же ником, что и при вступлении.</p>";
+    html = mode === "join" ? ""
+      : mode === "skin" ? "<p>Донать под тем же ником, что и при вступлении. Сумма пойдёт на усиление.</p>"
+      : "<p>Донать под тем же ником, что и при вступлении.</p>";
     if (mode !== "powerup") html += `
       <div class="skin"><div><label>Ник для скина<input id="skin" placeholder="Например, Steve" maxlength="16" autocomplete="off"></label>
       <button id="preview">Показать скин</button><small id="hint"></small></div><img id="avatar" alt="" src="art/villager.png"></div>`;
