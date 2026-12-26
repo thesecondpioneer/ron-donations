@@ -43,11 +43,10 @@ textarea::placeholder{color:#aaa}
 #copy{width:100%}
 h3{margin:18px 0 8px}
 #links{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto 1fr}
-#links a{margin-top:5px;justify-content:start;font-size:18px;gap:7px}
-#links small{margin-left:auto}
-#links i{font-style:normal;color:#a8e8ff}
-#links a:nth-of-type(2) i{color:#ffadff}
-#links a:nth-of-type(3) i{color:#ffbd75}
+#links a{display:grid;grid-template-columns:3em 1fr;margin-top:5px;font-size:18px;gap:7px}
+#links small{text-align:left}
+#links i{font-style:normal;color:#ffadff;text-align:center}
+#links a:nth-of-type(2) i{color:#a8e8ff}
 aside p{font-size:16px;margin:8px 0}
 [data-effect]{width:100%;margin-top:10px;text-align:left;justify-content:start}
 [data-effect] small,.skin small{display:block}
