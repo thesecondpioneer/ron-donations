@@ -55,8 +55,8 @@ const art = (id) =>
     : '<img alt="" src="art/' + id + '.png">';
 const button = (key, id, label, active) =>
   `<button data-${key}="${id}" aria-pressed="${active === id}">${label}</button>`;
-let side = "help",
-  mode = "army",
+let side = "join",
+  mode = "join",
   choice = "",
   cart = new Map(),
   copied;
